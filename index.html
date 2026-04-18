@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Sharing App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div>
+          <p class="eyebrow">Web Technology Mini Project</p>
+          <h1>Notes Sharing Hub</h1>
+          <p class="hero-copy">Organize, share, and access the same public notes from any device with file uploads, resource links, and shared cloud storage.</p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon">LG</span>
+          <span class="theme-toggle__text">Dark mode</span>
+        </button>
+      </nav>
+
+      <section class="hero-grid">
+        <article class="panel form-panel">
+          <div class="section-heading">
+            <p class="section-tag">Create Note</p>
+            <h2>Add a new resource</h2>
+          </div>
+
+          <form id="noteForm" class="note-form">
+            <div class="field-grid">
+              <label class="field">
+                <span>Title</span>
+                <input id="title" name="title" type="text" placeholder="Enter note title">
+              </label>
+
+              <label class="field">
+                <span>Subject</span>
+                <select id="subject" name="subject">
+                  <option value="">Select subject</option>
+                  <option value="Maths">Maths</option>
+                  <option value="OS">OS</option>
+                  <option value="AOA">AOA</option>
+                  <option value="WT">WT</option>
+                  <option value="CTD">CTD</option>
+                  <option value="Others">Others</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea id="description" name="description" rows="5" placeholder="Write a short description of the notes"></textarea>
+            </label>
+
+            <div class="field-grid attachment-grid">
+              <label class="field">
+                <span>External File URL</span>
+                <input id="fileUrl" name="fileUrl" type="url" placeholder="https://drive.google.com/...">
+              </label>
+
+              <label class="field">
+                <span>Upload File</span>
+                <input id="fileUpload" name="fileUpload" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,image/*">
+              </label>
+            </div>
+
+            <div id="selectedFile" class="selected-file hidden" aria-live="polite"></div>
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <button class="primary-btn" type="submit">Add Note</button>
+              <button id="clearFormBtn" class="secondary-btn" type="button">Clear</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="panel stats-panel">
+          <div class="section-heading">
+            <p class="section-tag">Overview</p>
+            <h2>Your study collection</h2>
+          </div>
+
+          <div id="loadingBanner" class="status-banner hidden" aria-live="polite">Loading notes...</div>
+          <div id="pageError" class="status-banner status-banner--error hidden" aria-live="polite"></div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>Total Notes</span>
+              <strong id="totalNotes">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Linked Files</span>
+              <strong id="linkedNotes">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Uploaded Files</span>
+              <strong id="uploadedNotes">0</strong>
+            </div>
+          </div>
+
+          <div class="tips-card">
+            <h3>How it works</h3>
+            <ul>
+              <li>Add a title, subject, and description.</li>
+              <li>Attach either a public file URL or upload a file locally.</li>
+              <li>Search by title or subject and filter instantly.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main class="content">
+      <section class="toolbar panel">
+        <div class="toolbar-search">
+          <label class="field">
+            <span>Search Notes</span>
+            <input id="searchInput" type="search" placeholder="Search by title or subject">
+          </label>
+        </div>
+
+        <div class="toolbar-filter">
+          <label class="field">
+            <span>Filter Subject</span>
+            <select id="subjectFilter">
+              <option value="All">All Subjects</option>
+              <option value="Maths">Maths</option>
+              <option value="OS">OS</option>
+              <option value="AOA">AOA</option>
+              <option value="WT">WT</option>
+              <option value="CTD">CTD</option>
+              <option value="Others">Others</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <div class="notes-header">
+          <div>
+            <p class="section-tag">Shared Notes</p>
+            <h2>Available Resources</h2>
+          </div>
+          <p id="resultsCount" class="results-count">0 notes</p>
+        </div>
+
+        <div id="notesGrid" class="notes-grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-state__icon">NOTES</div>
+          <h3>No notes available</h3>
+          <p>Add your first note or change the search and filter to see matching resources.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="noteCardTemplate">
+    <article class="note-card">
+      <div class="note-card__top">
+        <span class="subject-badge"></span>
+        <button class="delete-btn" type="button" aria-label="Delete note">Delete</button>
+      </div>
+      <h3 class="note-title"></h3>
+      <p class="note-description"></p>
+      <div class="note-meta"></div>
+      <div class="file-box"></div>
+    </article>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
