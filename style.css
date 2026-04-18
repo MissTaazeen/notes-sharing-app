@@ -507,6 +507,7 @@ h1 {
 @media (max-width: 720px) {
   .page-shell {
     width: min(100% - 1rem, 1180px);
+    padding: 0.75rem 0 1.5rem;
   }
 
   .topbar,
@@ -523,18 +524,211 @@ h1 {
     gap: 1rem;
   }
 
+  .hero,
+  .content {
+    gap: 0.9rem;
+  }
+
+  .hero-grid {
+    gap: 0.9rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+  }
+
+  .hero-copy {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    max-width: none;
+  }
+
+  .panel {
+    border-radius: 20px;
+  }
+
+  .form-panel,
+  .stats-panel,
+  .toolbar {
+    padding: 1rem;
+  }
+
+  .section-heading {
+    margin-bottom: 0.85rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.15rem;
+  }
+
+  .field {
+    gap: 0.4rem;
+  }
+
+  .field span {
+    font-size: 0.9rem;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+  }
+
+  .field textarea {
+    min-height: 110px;
+  }
+
+  .status-banner,
+  .selected-file {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
   .notes-header {
     align-items: start;
+    gap: 0.4rem;
   }
 
   .form-actions {
     flex-direction: column;
   }
 
-  .theme-toggle,
   .primary-btn,
   .secondary-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .theme-toggle {
+    width: auto;
+    justify-content: center;
+    align-self: stretch;
+  }
+
+  .stats-grid {
+    gap: 0.7rem;
+  }
+
+  .stat-card {
+    padding: 0.9rem;
+    border-radius: 16px;
+  }
+
+  .stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .tips-card {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .toolbar {
+    gap: 0.85rem;
+  }
+
+  .notes-grid {
+    gap: 0.85rem;
+  }
+
+  .note-card {
+    padding: 0.95rem;
+    border-radius: 18px;
+    gap: 0.8rem;
+  }
+
+  .note-card__top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .subject-badge,
+  .delete-btn {
+    min-height: 2.25rem;
+  }
+
+  .note-title {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .note-description,
+  .note-meta,
+  .file-box__details {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .file-box {
+    padding: 0.9rem;
+    border-radius: 16px;
+    gap: 0.7rem;
+  }
+
+  .file-actions {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .file-action {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+  }
+
+  .empty-state {
+    padding: 2rem 1rem;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-shell {
+    width: calc(100% - 0.75rem);
+    padding-top: 0.4rem;
+  }
+
+  .topbar {
+    margin-bottom: 0.4rem;
+  }
+
+  .eyebrow,
+  .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .theme-toggle {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .theme-toggle__icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .form-panel,
+  .stats-panel,
+  .toolbar {
+    padding: 0.9rem;
+  }
+
+  .note-form,
+  .toolbar {
+    gap: 0.75rem;
+  }
+
+  .note-card__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+
+  .results-count {
+    font-size: 0.92rem;
   }
 }
